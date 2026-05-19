@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>500 — Internal Server Error</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Bebas+Neue&display=swap');
+
+        :root {
+            --bg: #0a0a0a;
+            --surface: #111;
+            --border: #1e1e1e;
+            --red: #ff2b2b;
+            --red-dim: rgba(255, 43, 43, 0.08);
+            --text: #c8c8c8;
+            --muted: #444;
+            --mono: 'Share Tech Mono', monospace;
+            --display: 'Bebas Neue', sans-serif;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            height: 100%;
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--mono);
+            overflow: hidden;
+        }
+
+        /* Scanline overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: repeating-linear-gradient(0deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(0, 0, 0, 0.25) 2px,
+                    rgba(0, 0, 0, 0.25) 4px);
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .container {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 0 10vw;
+            position: relative;
+        }
+
+        /* Bleed line top */
+        .bleed {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--red);
+            animation: blink-bar 3s step-end infinite;
+        }
+
+        @keyframes blink-bar {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        .status-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 12px;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--red);
+            animation: pulse 1.4s ease-in-out infinite;
+            flex-shrink: 0;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 43, 43, 0.6);
+            }
+
+            50% {
+                box-shadow: 0 0 0 8px rgba(255, 43, 43, 0);
+            }
+        }
+
+        .status-label {
+            font-size: 11px;
+            letter-spacing: 0.25em;
+            color: var(--red);
+            text-transform: uppercase;
+        }
+
+        .code {
+            font-family: var(--display);
+            font-size: clamp(100px, 20vw, 200px);
+            line-height: 0.85;
+            color: var(--red);
+            letter-spacing: -2px;
+            position: relative;
+        }
+
+        /* Glitch layers */
+        .code::before,
+        .code::after {
+            content: '500';
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .code::before {
+            color: #00ffea;
+            clip-path: polygon(0 20%, 100% 20%, 100% 40%, 0 40%);
+            transform: translateX(-4px);
+            animation: glitch-1 4s steps(1) infinite;
+            opacity: 0.6;
+        }
+
+        .code::after {
+            color: var(--red);
+            clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%);
+            transform: translateX(4px);
+            animation: glitch-2 4s steps(1) infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes glitch-1 {
+
+            0%,
+            90%,
+            100% {
+                transform: translateX(0);
+                opacity: 0;
+            }
+
+            92% {
+                transform: translateX(-6px);
+                opacity: 0.6;
+            }
+
+            94% {
+                transform: translateX(4px);
+                opacity: 0.4;
+            }
+
+            96% {
+                transform: translateX(-2px);
+                opacity: 0.6;
+            }
+        }
+
+        @keyframes glitch-2 {
+
+            0%,
+            90%,
+            100% {
+                transform: translateX(0);
+                opacity: 0;
+            }
+
+            93% {
+                transform: translateX(6px);
+                opacity: 0.5;
+            }
+
+            95% {
+                transform: translateX(-3px);
+                opacity: 0.3;
+            }
+
+            97% {
+                transform: translateX(2px);
+                opacity: 0.5;
+            }
+        }
+
+        .headline {
+            font-family: var(--display);
+            font-size: clamp(18px, 3vw, 32px);
+            letter-spacing: 0.12em;
+            color: var(--text);
+            text-transform: uppercase;
+            margin-top: 16px;
+            margin-bottom: 28px;
+        }
+
+        .divider {
+            width: 60px;
+            height: 1px;
+            background: var(--red);
+            margin-bottom: 28px;
+        }
+
+        .log-block {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--red);
+            padding: 16px 20px;
+            font-size: 12px;
+            line-height: 1.9;
+            color: var(--muted);
+            max-width: 520px;
+            margin-bottom: 32px;
+        }
+
+        .log-block span {
+            color: var(--red);
+        }
+
+        .log-block em {
+            color: #888;
+            font-style: normal;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            font-family: var(--mono);
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            text-decoration: none;
+            padding: 10px 22px;
+            border: 1px solid;
+            cursor: pointer;
+            transition: background 0.15s, color 0.15s;
+        }
+
+        .btn-primary {
+            border-color: var(--red);
+            color: var(--red);
+            background: transparent;
+        }
+
+        .btn-primary:hover {
+            background: var(--red);
+            color: #000;
+        }
+
+        .btn-secondary {
+            border-color: var(--muted);
+            color: var(--muted);
+            background: transparent;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text);
+            color: var(--text);
+        }
+
+        /* Corner decoration */
+        .corner {
+            position: fixed;
+            bottom: 32px;
+            right: 10vw;
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            color: var(--muted);
+            text-transform: uppercase;
+        }
+
+        .corner .ts {
+            color: #333;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bleed"></div>
+
+    <div class="container">
+        <div class="status-row">
+            <div class="status-dot"></div>
+            <span class="status-label">Server Fault</span>
+        </div>
+
+        <div class="code">500</div>
+
+        <div class="headline">Internal Server Error</div>
+
+        <div class="divider"></div>
+
+        <div class="log-block">
+            <span>ERR</span> &nbsp;The server encountered an unexpected condition.<br>
+            <em>→</em> &nbsp;Request could not be completed.<br>
+            <em>→</em> &nbsp;This is not an issue on your end.<br>
+            <em>→</em> &nbsp;Our team has been notified.
+        </div>
+
+        <div class="actions">
+            <a class="btn btn-primary" href="javascript:location.reload()">Retry</a>
+            <a class="btn btn-secondary" href="/">Go Home</a>
+        </div>
+    </div>
+
+    <div class="corner">
+        <span class="ts" id="ts"></span> &nbsp;·&nbsp; HTTP/1.1 500
+    </div>
+
+    <script>
+        const ts = document.getElementById('ts');
+        function tick() { ts.textContent = new Date().toISOString().replace('T', ' ').split('.')[0]; }
+        tick();
+        setInterval(tick, 1000);
+    </script>
+</body>
+
+</html>
