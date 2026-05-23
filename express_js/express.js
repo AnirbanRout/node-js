@@ -1,8 +1,11 @@
-const express = require("express");
+import express from "express";
+import { anime } from "../function/anime.js";
+
+anime();
 
 const app = express();
 
-app.get("", (req, res) => {
+app.get("/", (req, res) => {
   res.send("<h2>home page</h2>");
 });
 

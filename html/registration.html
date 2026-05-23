@@ -5,16 +5,33 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Registration Page</title>
+
+    <link rel="stylesheet" href="/css/page.css">
+
 </head>
 
 <body>
-    <div>
-        <h2>Registration Page</h2>
-        <form action="/submit" method="post">
-            <input type="text" name="username" id="" placeholder="username" />
-            <input type="password" name="password" id="" />
-            <input type="submit" value="Register" />
-        </form>
+    <div class="reg-wrapper">
+        <div class="reg-card">
+            <h2>Create account</h2>
+            <p class="reg-subtitle">Fill in your details to get started.</p>
+
+            <form action="/submit" method="post" class="reg-form">
+                <div class="reg-field">
+                    <label for="username">Username</label>
+                    <input type="text" name="username" id="username" placeholder="e.g. johndoe" />
+                </div>
+
+                <div class="reg-field">
+                    <label for="password">Password</label>
+                    <input type="password" name="password" id="password" placeholder="••••••••" />
+                </div>
+
+                <button type="submit" class="reg-btn">Register</button>
+            </form>
+
+            <p class="reg-footer-link">Already have an account? <a href="/login">Sign in</a></p>
+        </div>
     </div>
 </body>
 

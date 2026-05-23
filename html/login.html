@@ -1,18 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login Page</title>
-</head>
-<body>
 
-    <div>
-        <h2>Login Page</h2>
-        <input type="text" name="" id="" value="username">
-        <input type="password" name="" id="">
-        <input type="button" value="Login">
+    <link rel="stylesheet" href="/css/page.css">
+
+</head>
+
+<body>
+    <div class="login-wrapper">
+        <div class="login-card">
+            <h2>Login</h2>
+            <p class="login-subtitle">Welcome back. Sign in to continue.</p>
+
+            <form action="/submit" method="post" class="login-form">
+                <div class="login-field">
+                    <label for="username">Username</label>
+                    <input type="text" name="username" id="username" placeholder="e.g. johndoe" />
+                </div>
+                <div class="login-field">
+                    <label for="password">Password</label>
+                    <input type="password" name="password" id="password" placeholder="••••••••" />
+                </div>
+                <button type="submit" class="login-btn">Login</button>
+            </form>
+
+            <p class="login-footer-link">No account? <a href="/register">Register</a></p>
+        </div>
     </div>
-    
 </body>
+
 </html>

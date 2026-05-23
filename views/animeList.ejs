@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnimeList</title>
+</head>
+
+<body>
+
+    <main>
+        <h2>Anime List:</h2>
+        <h3>Anime Genres:</h3>
+        <ul>
+
+            <% for(let genre of an_genre) { %>
+                <li>
+                    <%= genre %>
+                </li>
+                <% } %>
+
+        </ul>
+        <h3>Anime names:</h3>
+        <ul>
+
+            <% for(let name of an_names) { %>
+                <li>
+                    <%= name %>
+                </li>
+                <% } %>
+
+        </ul>
+
+        <% if (isongoing) { %>
+
+            <p>anime ongoing...</p>
+
+            <% } else { %>
+
+                <p>anime on hold...</p>
+
+                <% } %>
+
+
+    </main>
+
+</body>
+
+</html>
